@@ -7,7 +7,7 @@ Version: 0.0.1
 A waste container isle
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.WasteManagement/blob/master/WasteContainerIsle/doc/spec.md)
 
