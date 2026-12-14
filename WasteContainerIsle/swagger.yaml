@@ -1,52 +1,130 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WasteContainerIsle: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/model.yaml#/WasteContainerIsle"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/swagger.yaml
 info:
-  description:  |
-    A waste container isle
   title: WasteContainerIsle
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WasteContainerIsle
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/examples/example-normalized.jsonld"
+  description: A waste container isle
+  version: 0.0.1
+externalDocs:
+  description: WasteContainerIsle data model
+  url: https://github.com/smart-data-models/dataModel.WasteManagement/tree/master/WasteContainerIsle
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWasteContainerIsleEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WasteContainerIsle
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WasteContainerIsle'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteContainerIsle:wastecontainerisle:Fleming:12
+                    type: WasteContainerIsle
+                    address:
+                      addressCountry: ES
+                      addressLocality: Guadalajara
+                      streetAddress: Calle Dr. Fleming, 12
+                      type: PostalAddress
+                    description: Container isle located downtown
+                    features:
+                    - underground
+                    location:
+                      coordinates:
+                      - - - -3.164485591715449
+                          - 40.62785133667262
+                        - - -3.164445130316209
+                          - 40.62787156737224
+                        - - -3.164394553567159
+                          - 40.62777209976578
+                        - - -3.164424899616589
+                          - 40.62775018317452
+                        - - -3.164485591715449
+                          - 40.62785133667262
+                      type: Polygon
+                    name: Dr. Fleming 12, Esquina Manuel Paez Xaramillo
+                    refWasteContainer:
+                    - urn:ngsi-ld:WasteContainer:wastecontainer:Fleming:12a
+                    - urn:ngsi-ld:WasteContainer:wastecontainer:Fleming:12b
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteContainerIsle:wastecontainerisle:Fleming:12
+                    type: WasteContainerIsle
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: Guadalajara
+                        addressCountry: ES
+                        streetAddress: Calle Dr. Fleming, 12
+                        type: PostalAddress
+                    description:
+                      type: Property
+                      value: Container isle located downtown
+                    features:
+                      type: Property
+                      value:
+                      - underground
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.164485591715449
+                            - 40.62785133667262
+                          - - -3.164445130316209
+                            - 40.62787156737224
+                          - - -3.164394553567159
+                            - 40.62777209976578
+                          - - -3.164424899616589
+                            - 40.62775018317452
+                          - - -3.164485591715449
+                            - 40.62785133667262
+                    name:
+                      type: Property
+                      value: Dr. Fleming 12, Esquina Manuel Paez Xaramillo
+                    refWasteContainer:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:WasteContainer:wastecontainer:Fleming:12a
+                      - urn:ngsi-ld:WasteContainer:wastecontainer:Fleming:12b
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteManagement/master/context.jsonld
+components:
+  schemas:
+    WasteContainerIsle:
+      $ref: https://smart-data-models.github.io/dataModel.WasteManagement/WasteContainerIsle/model.yaml#/WasteContainerIsle

@@ -1,52 +1,111 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    WasteObserved: 
-      $ref: "https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/model.yaml#/WasteObserved"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/swagger.yaml
 info:
-  description:  |
-    This entity models a single collection of Waste.
   title: WasteObserved
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - WasteObserved
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/examples/example-normalized.jsonld"
+  description: This entity models a single collection of Waste.
+  version: 0.0.1
+externalDocs:
+  description: WasteObserved data model
+  url: https://github.com/smart-data-models/dataModel.WasteManagement/tree/master/WasteObserved
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getWasteObservedEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - WasteObserved
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/WasteObserved'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/examples/example.jsonld'
+                  value:
+                  - id: ngsi-ld:WasteObserved:001
+                    type: WasteObserved
+                    tareWeight: 2.0
+                    address:
+                      addressCountry: BE
+                      postalCode: '2018'
+                      streetAddress: Lange Kievitstraat n°70
+                    dateObserved: '2022-10-19T14:57:39.000Z'
+                    grossWeight: 8.85
+                    location:
+                      coordinates:
+                      - 4.421732917
+                      - 51.21301073
+                      type: Point
+                    refServiceOrderId: ngsi-ld:WorkOrder1234
+                    weight: 6.85
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:WasteObserved:0001
+                    type: WasteObserved
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 4.421732917
+                        - 51.21301073
+                    address:
+                      type: Property
+                      value:
+                        postalCode: '2018'
+                        streetAddress: Lange Kievitstraat n°70
+                        addressCountry: BE
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-10-19T14:57:39.000Z'
+                    weight:
+                      type: Property
+                      value: 6.85
+                    grossWeight:
+                      type: Property
+                      value: 8.85
+                    tareWeight:
+                      type: Property
+                      value: 2.0
+                    refServiceOrderId:
+                      type: Relationship
+                      object: urn:ngsi-ld:ngsi-ld:WorkOrder1234
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.WasteManagement/master/context.jsonld
+components:
+  schemas:
+    WasteObserved:
+      $ref: https://smart-data-models.github.io/dataModel.WasteManagement/WasteObserved/model.yaml#/WasteObserved
